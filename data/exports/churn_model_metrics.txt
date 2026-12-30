@@ -1,0 +1,31 @@
+Churn model notes
+Label: no successful payment between 2025-04-01 and 2025-06-30.
+Features use only transactions up to 2025-03-31.
+Eligible customers: 5,785
+Churn rate in eligible set: 0.360
+Holdout ROC-AUC: 0.941
+Holdout average precision: 0.917
+Holdout ROC-AUC without recency: 0.871
+
+              precision    recall  f1-score   support
+
+           0      0.890     0.928     0.909       926
+           1      0.861     0.797     0.828       521
+
+    accuracy                          0.880      1447
+   macro avg      0.876     0.862     0.868      1447
+weighted avg      0.880     0.880     0.879      1447
+
+
+Coefficients (standardised):
+      feature      coef
+ recency_days  2.927227
+    frequency -0.990391
+     monetary -0.625629
+  tenure_days -0.533707
+   avg_ticket  0.164517
+    fail_rate  0.063269
+    upi_share  0.004615
+weekend_share -0.004066
+
+This is a simple baseline, not a production score. Recency does most of the work.
