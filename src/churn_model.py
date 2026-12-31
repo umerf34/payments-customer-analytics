@@ -22,7 +22,7 @@ def build_frame(txns, customers):
     hist = txns[txns["txn_ts"] <= CUTOFF].copy()
     future = txns[(txns["txn_ts"] > CUTOFF) & (txns["txn_ts"] <= LABEL_END)]
 
-    # need some history before the cutoff
+    # first success by 31 Jan 2025, so there is some history
     first_success = (
         hist.loc[hist["status"] == "success"]
         .groupby("customer_id")["txn_ts"]
