@@ -1,9 +1,6 @@
 """
-Synthetic Indian payments dump for this project.
-
-I couldn't find a public customer-level file with UPI/card/wallet, merchant
-category and fail reasons that I was allowed to reuse, so this script builds
-one. Seed is fixed. Don't treat the numbers as market facts.
+Synthetic Indian payments dump. Seed is fixed.
+Don't treat the numbers as market facts.
 """
 
 from pathlib import Path
@@ -189,8 +186,7 @@ def build_customers(rng):
     rows = []
     for i in range(N_CUSTOMERS):
         cid = f"C{100000 + i}"
-        # signups spread across the window, heavier in the first year
-        # keep signups inside the window, with a bit more volume in 2024
+        # more signups in 2024 than late in the window
         day_offset = int(rng.beta(1.15, 1.25) * 500)
         signup = START + pd.Timedelta(days=day_offset)
         if signup > pd.Timestamp("2025-05-20"):
@@ -350,7 +346,7 @@ def build_transactions(rng, customers):
 
     df = pd.DataFrame(txns)
 
-    # drop test txns later; plant them here so cleaning has something to do
+    # planted so cleaning has test rows to drop
     n_test = 180
     test_rows = []
     for i in range(n_test):
@@ -378,7 +374,7 @@ def build_transactions(rng, customers):
     miss_idx = df.sample(n=70, random_state=7).index
     df.loc[miss_idx, "customer_id"] = ""
 
-    # shuffle so it doesn't look sorted by customer
+    # shuffle; the loop writes one customer at a time
     df = df.sample(frac=1.0, random_state=SEED).reset_index(drop=True)
     return df
 

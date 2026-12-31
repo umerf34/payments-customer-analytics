@@ -103,7 +103,7 @@ def parse_ts(series):
 def norm_city(series):
     key = series.astype(str).str.strip().str.lower()
     mapped = key.map(CITY_MAP)
-    # leftover title-case if we already had a clean name
+    # title-case anything that wasn't in the alias map
     fallback = series.astype(str).str.strip().str.title()
     return mapped.fillna(fallback)
 
